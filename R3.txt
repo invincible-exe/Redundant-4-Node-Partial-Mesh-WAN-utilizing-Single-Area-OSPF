@@ -1,0 +1,116 @@
+Current configuration : 929 bytes
+!
+version 17.6.3
+no service timestamps log datetime msec
+service timestamps debug datetime msec
+no service password-encryption
+!
+hostname R3
+!
+!
+!
+!
+!
+!
+!
+!
+no ip cef
+no ipv6 cef
+!
+!
+
+R3#show running-config
+Building configuration...
+
+Current configuration : 929 bytes
+!
+version 17.6.3
+no service timestamps log datetime msec
+service timestamps debug datetime msec
+no service password-encryption
+!
+hostname R3
+!
+!
+!
+!
+!
+!
+!
+!
+no ip cef
+no ipv6 cef
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface GigabitEthernet0/0/0
+ no ip address
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/0/1
+ no ip address
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/0/2
+ no ip address
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/0/3
+ no ip address
+ duplex auto
+ speed auto
+!
+interface Serial0/1/0
+ ip address 192.168.13.3 255.255.255.0
+!
+interface Serial0/1/1
+ ip address 192.168.34.3 255.255.255.0
+ clock rate 2000000
+!
+interface Vlan1
+ no ip address
+!
+router ospf 1
+ log-adjacency-changes
+ network 192.168.13.0 0.0.0.255 area 0
+ network 192.168.34.0 0.0.0.255 area 0
+!
+ip classless
+!
+ip flow-export version 9
+!
+!
+!
+!
+!
+!
+!
+line con 0
+!
+line vty 0 4
+ login
+!
+!
+!
+end
